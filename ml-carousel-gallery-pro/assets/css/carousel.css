@@ -82,11 +82,13 @@
 	aspect-ratio: unset;
 }
 
-.mlcgp-card__img {
+/* Seletor com .mlcgp-card para ganhar de regras do tema/builder como "img { height: auto }" */
+.mlcgp-card .mlcgp-card__img {
 	position: absolute;
 	inset: 0;
 	width: 100%;
 	height: 100%;
+	max-width: none;
 	object-fit: cover;
 	display: block;
 	transition: transform 0.4s ease;
