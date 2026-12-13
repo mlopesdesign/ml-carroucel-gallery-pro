@@ -10,6 +10,11 @@ with this file.
 
 ---
 
+## [1.11.1] - 2026-12-13
+
+### Corrigido
+- Faixa preta embaixo da foto do card: `.mlbp-jn img { height: auto }` do ML Builder Pro vencia `.mlcgp-card__img`. Seletor agora e `.mlcgp-card .mlcgp-card__img` com `max-width: none`.
+
 ## [1.11.0] - 2026-10-15
 
 ### Changed

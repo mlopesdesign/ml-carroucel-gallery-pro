@@ -4,7 +4,7 @@ Tags: gallery, carousel, slider, ml-gallery-pro
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.11.0
+Stable tag: 1.11.1
 License: GPLv2 or later
 
 Carousel horizontal de galerias do ML Gallery Pro com autoplay, swipe mobile e links diretos.
@@ -29,6 +29,9 @@ Exibe as galerias mais recentes do ML Gallery Pro em um carousel horizontal com:
 4. Use o shortcode [ml_carousel_gallery] em qualquer página.
 
 == Changelog ==
+
+= 1.11.1 =
+* Corrigido: faixa preta embaixo da foto do card quando outro plugin ou tema aplica "img { height: auto }" (ex.: ML Builder Pro). A foto volta a preencher o card inteiro.
 
 = 1.11.0 =
 * Licença passa a ser emitida e conferida pelo site tools.mlopesdesign.com.br. Antes o status e o plano eram escolhidos à mão na própria tela (qualquer um se dava licença) e o endpoint configurável nunca era usado.
