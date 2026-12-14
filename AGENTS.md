@@ -93,7 +93,7 @@ git -c user.name=mlopesdesign -c user.email=mlopesdesign@gmail.com tag -a vX.Y.Z
 git push origin main --follow-tags
 ```
 
-### 5. CI auto-publishes the Release
+### 5. CI cria a release no repositorio de codigo (a publicacao no de releases e manual)
 
 `.github/workflows/release.yml` listens for tag pushes matching `v*`, runs `php -l` + `node --check`, re-runs `package.sh`, computes SHA-256 and creates a GitHub Release with the ZIP as the only asset.
 
@@ -111,3 +111,19 @@ and exposes the asset as a native WordPress update.
 - Don't touch the carousel engine, gallery discovery, admin UI, license manager, or updater unless the task explicitly says so.
 - Don't commit `*.zip`, `backups/`, `dist/`, or scratch folders.
 - Don't rebase or force-push `main` (unless rebuilding history explicitly approved).
+---
+
+## Publicar no repositorio de releases (manual, a cada versao)
+
+O atualizador consulta SOMENTE `mlopesdesign/ml-carousel-gallery-pro-releases`. O workflow nao publica la (nao existe mais GH_RELEASE_TOKEN). Depois de cada tag `vX.Y.Z`:
+
+1. Esperar o CI da tag ficar verde (`gh run list -R mlopesdesign/ml-carroucel-gallery-pro`).
+2. Baixar o ZIP gerado pelo CI para uma pasta nova e vazia:
+   `gh release download vX.Y.Z -R mlopesdesign/ml-carroucel-gallery-pro -D <pasta> -p '*.zip'`
+3. Calcular o SHA-256 do ZIP e conferir com o corpo da release de codigo (`gh release view vX.Y.Z -R mlopesdesign/ml-carroucel-gallery-pro`).
+4. Publicar como Latest:
+   `gh release create vX.Y.Z <zip> -R mlopesdesign/ml-carousel-gallery-pro-releases --target main --title "ML Carousel Gallery Pro vX.Y.Z" --latest --notes "<notas e SHA-256>"`
+5. Conferir: `gh release view vX.Y.Z -R mlopesdesign/ml-carousel-gallery-pro-releases` (tag, asset, SHA-256 do asset baixado igual ao validado).
+6. Registrar em REGISTRO_ACOES.md e ESTADO.md.
+
+Nunca publicar versao nova com o CI da versao anterior vermelho. Nunca criar token novo para isso.
