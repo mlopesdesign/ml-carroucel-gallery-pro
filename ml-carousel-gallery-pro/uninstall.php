@@ -52,3 +52,7 @@ if ( is_multisite() ) {
 } else {
 	mlcgp_uninstall_clear_cache();
 }
+
+delete_site_transient( 'ml_atu_ml_carousel_gallery_pro' );
+delete_site_transient( 'ml_atu_ml_carousel_gallery_pro_falha' );
+delete_site_option( 'ml_atu_ml_carousel_gallery_pro_ultima' );

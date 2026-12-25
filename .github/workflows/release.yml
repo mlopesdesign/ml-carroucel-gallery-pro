@@ -30,7 +30,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '7.4'
+          php-version: '8.1'
           coverage: none
 
       - name: Setup Node
@@ -107,7 +107,7 @@ jobs:
             ${{ steps.hash.outputs.size }} bytes
 
             ### Atualizacao automatica
-            `includes/Core/GitHubUpdater.php` detecta esta release via GitHub API e aparece em `WP Admin > Plugins > Atualizacoes`.
+            O atualizador do plugin detecta a release no repositorio de releases e aparece em `WP Admin > Plugins > Atualizacoes`.
           files: dist/*.zip
           draft: false
           prerelease: false

@@ -23,20 +23,28 @@ final class AdminUI {
 		<div class="wrap mlpb-admin-wrap mlcgp-admin-wrap" data-toast-message="<?php echo esc_attr( $toast_message ); ?>" data-toast-type="<?php echo esc_attr( $toast_type ); ?>">
 			<div id="mlpb-toast-area" aria-live="polite" aria-atomic="true"></div>
 
+			<div class="mlcgp-brand">
+				<img src="<?php echo esc_url( MLCGP_URL . 'assets/images/logo-ml.svg' ); ?>" alt="ML Lopes Design" width="52" height="52">
+				<div class="mlcgp-brand-text"><span class="mlcgp-brand-name">ML Carousel Gallery Pro</span><span class="mlcgp-brand-sub">Carrossel de galerias</span></div>
+			</div>
+
+			<?php if ( ! $settings_manager->gallery_pro_ok() ) : ?>
+				<div class="mlpb-note">O ML Gallery Pro não foi encontrado neste site (ou está incompleto). Instale e ative o ML Gallery Pro para o carrossel ter galerias para mostrar.</div>
+			<?php endif; ?>
+
 			<section class="mlpb-hero">
 				<div class="mlpb-hero-brand">
-					<div class="mlpb-hero-mark"><img src="<?php echo esc_url( Helpers::logo_url() ); ?>" alt="ML Lopes Design"></div>
 					<div class="mlpb-hero-copy">
-						<span class="mlpb-hero-eyebrow">ML Lopes Design · Carousel Suite</span>
+						<span class="mlpb-hero-eyebrow">ML Lopes Design · Carrossel</span>
 						<h1>ML Carousel Gallery Pro</h1>
-						<p class="mlpb-intro">Carousel automático de galerias do ML Gallery Pro com link nativo correto, multi profiles, controle real de cards, preview em tempo real e base visual oficial ML preservada.</p>
+						<p class="mlpb-intro">Carrossel automático de galerias do ML Gallery Pro com link nativo correto, vários perfis, controle real de cards, prévia em tempo real e base visual oficial ML preservada.</p>
 					</div>
 				</div>
 				<div class="mlpb-hero-meta">
 					<span class="mlpb-version-badge">v<?php echo esc_html( MLCGP_VERSION ); ?></span>
 					<div class="mlpb-hero-tags">
 						<span class="mlpb-chip">Mesmo slug</span>
-						<span class="mlpb-chip">Multi carousel</span>
+						<span class="mlpb-chip">Vários carrosséis</span>
 						<span class="mlpb-chip"><?php echo esc_html( 'Licença: ' . (string) $license_state['label'] ); ?></span>
 					</div>
 				</div>
@@ -60,8 +68,8 @@ final class AdminUI {
 
 			<section id="mlpb-tab-dashboard" class="mlpb-tab-panel <?php echo 'dashboard' === $active_tab ? 'is-active' : ''; ?>" <?php echo 'dashboard' === $active_tab ? '' : 'hidden'; ?>>
 				<div class="mlpb-summary-grid">
-					<article class="mlpb-summary-card"><span class="mlpb-summary-label">Shortcode base</span><strong>[ml_carousel_gallery]</strong><small>Base global do carousel.</small></article>
-					<article class="mlpb-summary-card"><span class="mlpb-summary-label">Profiles ativos</span><strong><?php echo esc_html( (string) count( $profiles ) ); ?></strong><small>Shortcodes múltiplos por ID.</small></article>
+					<article class="mlpb-summary-card"><span class="mlpb-summary-label">Shortcode base</span><strong>[ml_carousel_gallery]</strong><small>Base global do carrossel.</small></article>
+					<article class="mlpb-summary-card"><span class="mlpb-summary-label">Perfis ativos</span><strong><?php echo esc_html( (string) count( $profiles ) ); ?></strong><small>Shortcodes múltiplos por ID.</small></article>
 					<article class="mlpb-summary-card"><span class="mlpb-summary-label">Data no card</span><strong><?php echo ! empty( $settings['show_date'] ) ? 'Ativa' : 'Oculta'; ?></strong><small>Somente por máscara no título.</small></article>
 					<article class="mlpb-summary-card"><span class="mlpb-summary-label">Licença</span><strong><?php echo esc_html( (string) $license_state['label'] ); ?></strong><small><?php echo esc_html( $license_state['active'] ? ( (string) $license_state['plan_label'] . ( '' !== $license_state['expires_label'] ? ' · até ' . $license_state['expires_label'] : '' ) ) : '1 site por licença' ); ?></small></article>
 				</div>
@@ -72,7 +80,7 @@ final class AdminUI {
 						<ul class="mlpb-list">
 							<li>Links nativos por álbum raiz preservados.</li>
 							<li>Consulta continua em <code>wp_mlgp_galleries</code> com status publicado.</li>
-							<li>Multi carousel por todas, álbum ou galerias específicas.</li>
+							<li>Vários carrosséis por todas, álbum ou galerias específicas.</li>
 							<li>Data do card somente por máscara <code>XX-XX-XXXX</code> no título.</li>
 							<li>Sem fallback inventado quando o título não contém data.</li>
 						</ul>
@@ -122,7 +130,7 @@ final class AdminUI {
 					<?php wp_nonce_field( 'mlcgp_save_settings' ); ?>
 					<div class="mlcgp-settings-grid">
 						<article class="mlpb-card">
-							<div class="mlpb-card-header"><div><h2>Exibição global</h2><p class="mlpb-muted">Configuração visual aplicada aos carrosseis.</p></div></div>
+							<div class="mlpb-card-header"><div><h2>Exibição global</h2><p class="mlpb-muted">Configuração visual aplicada aos carrosséis.</p></div></div>
 							<div class="mlpb-form-grid">
 								<div class="mlpb-field"><label>Número padrão de galerias</label><input type="number" name="mlcgp_settings[limit]" value="<?php echo esc_attr( (string) $settings['limit'] ); ?>" min="1" max="24"></div>
 								<div class="mlpb-field"><label>Velocidade do autoplay (ms)</label><input type="number" name="mlcgp_settings[speed]" value="<?php echo esc_attr( (string) $settings['speed'] ); ?>" min="1000" max="10000" step="500"></div>
@@ -157,10 +165,10 @@ final class AdminUI {
 						</article>
 
 						<article class="mlpb-card mlcgp-full-span">
-							<div class="mlpb-card-header"><div><h2>Preview em tempo real</h2><p class="mlpb-muted">Veja na hora altura, largura, respiro, texto, data e quantidade visível antes de salvar.</p></div></div>
+							<div class="mlpb-card-header"><div><h2>Prévia em tempo real</h2><p class="mlpb-muted">Veja na hora altura, largura, respiro, texto, data e quantidade visível antes de salvar.</p></div></div>
 							<div class="mlcgp-preview-shell">
 								<div class="mlcgp-preview-toolbar">
-									<div class="mlcgp-preview-devices" role="tablist" aria-label="Preview responsivo">
+									<div class="mlcgp-preview-devices" role="tablist" aria-label="Prévia responsiva">
 										<button type="button" class="mlcgp-preview-device is-active" data-device="desktop">Desktop</button>
 										<button type="button" class="mlcgp-preview-device" data-device="tablet">Tablet</button>
 										<button type="button" class="mlcgp-preview-device" data-device="mobile">Mobile</button>
@@ -216,7 +224,7 @@ final class AdminUI {
 
 
 						<article class="mlpb-card mlcgp-full-span">
-							<div class="mlpb-card-header"><div><h2>Multi carousel</h2><p class="mlpb-muted">Profiles com origem por álbum, galerias específicas ou todas as recentes.</p></div></div>
+							<div class="mlpb-card-header"><div><h2>Vários carrosséis</h2><p class="mlpb-muted">Perfis com origem por álbum, galerias específicas ou todas as recentes.</p></div></div>
 							<div id="mlcgp-profiles" class="mlcgp-profiles">
 								<?php foreach ( $profiles as $index => $profile ) : ?>
 									<?php $this->render_profile_row( (int) $index, (array) $profile, false, $album_options, $gallery_options ); ?>
@@ -232,7 +240,7 @@ final class AdminUI {
 
 			<section id="mlpb-tab-items" class="mlpb-tab-panel <?php echo 'items' === $active_tab ? 'is-active' : ''; ?>" <?php echo 'items' === $active_tab ? '' : 'hidden'; ?>>
 				<?php if ( empty( $profiles ) ) : ?>
-					<div class="mlpb-note">Nenhum carousel configurado. Crie um carousel na aba Configurações primeiro.</div>
+					<div class="mlpb-note">Nenhum carrossel configurado. Crie um carrossel na aba Configurações primeiro.</div>
 				<?php else : ?>
 					<?php foreach ( $profiles as $profile ) :
 						if ( ! is_array( $profile ) ) { continue; }
@@ -257,7 +265,7 @@ final class AdminUI {
 							</div>
 
 							<?php if ( empty( $items ) ) : ?>
-								<p class="mlpb-muted">Nenhuma galeria encontrada para este carousel.</p>
+								<p class="mlpb-muted">Nenhuma galeria encontrada para este carrossel.</p>
 							<?php else : ?>
 								<div class="mlcgp-items-grid">
 									<?php foreach ( $items as $item ) :

@@ -3,7 +3,7 @@
  * Licença do ML Carousel Gallery Pro.
  *
  * 1.11.0: a licença passa a ser emitida e conferida pelo site tools.mlopesdesign.com.br
- * (cliente ML_License_Client_V2). Antes o "status" e o "plano" eram escolhidos à mão na
+ * (cliente ML_Comum_Licenca). Antes o "status" e o "plano" eram escolhidos à mão na
  * própria tela e salvos localmente (qualquer um se dava licença "Ativo/Lifetime"); o
  * endpoint configurável nunca foi usado. Regras novas: 1 licença = 1 site; teste grátis
  * de 30 dias por site; sem teste/licença válidos, salvar configurações fica travado —
@@ -32,16 +32,16 @@ final class License {
 	/** @var Settings */
 	private $settings;
 
-	/** @var \ML_License_Client_V2|null */
+	/** @var \ML_Comum_Licenca|null */
 	private $client = null;
 
 	public function __construct( Settings $settings ) {
 		$this->settings = $settings;
 	}
 
-	public function client(): \ML_License_Client_V2 {
+	public function client(): \ML_Comum_Licenca {
 		if ( null === $this->client ) {
-			$this->client = new \ML_License_Client_V2(
+			$this->client = new \ML_Comum_Licenca(
 				[
 					'api_base'   => self::API_BASE,
 					'product'    => self::PRODUCT_ID,

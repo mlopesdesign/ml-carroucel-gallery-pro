@@ -20,3 +20,8 @@ zip_audit/
 .DS_Store
 Thumbs.db
 Desktop.ini
+# documentos internos
+AGENTS.md
+REGISTRO_ACOES.md
+.harness/
+.omc/

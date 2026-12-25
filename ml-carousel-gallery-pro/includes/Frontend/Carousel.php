@@ -90,8 +90,6 @@ final class Carousel {
 		add_action( 'edit_attachment',   [ $this, 'invalidate_cache' ] );
 		add_action( 'delete_attachment', [ $this, 'invalidate_cache' ] );
 
-		// Plugin settings saved — profile changes can affect which galleries appear.
-		add_action( 'admin_post_mlcgp_save_settings', [ $this, 'invalidate_cache' ], 1 );
 	}
 
 	/**

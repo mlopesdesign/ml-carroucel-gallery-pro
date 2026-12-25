@@ -260,5 +260,18 @@ final class Settings {
 		return $this->get_gallery_options();
 	}
 
+	/** O ML Gallery Pro está instalado e com as tabelas que o carrossel lê? */
+	public function gallery_pro_ok(): bool {
+		global $wpdb;
+
+		foreach ( [ 'mlgp_galleries', 'mlgp_albums', 'mlgp_album_items', 'mlgp_gallery_items' ] as $name ) {
+			$table = $wpdb->prefix . $name;
+			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) !== $table ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public function render_page(): void {}
 }

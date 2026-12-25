@@ -107,6 +107,7 @@ final class Plugin {
 		$raw       = isset( $_POST['mlcgp_settings'] ) ? wp_unslash( $_POST['mlcgp_settings'] ) : [];
 		$sanitized = $this->settings_manager->sanitize( is_array( $raw ) ? $raw : [] );
 		update_option( MLCGP_OPTION_KEY, $sanitized, false );
+		$this->carousel->invalidate_cache();
 		$this->redirect_with_toast( 'settings', 'Configurações salvas com sucesso.', 'success' );
 	}
 
