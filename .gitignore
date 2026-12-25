@@ -20,8 +20,8 @@ zip_audit/
 .DS_Store
 Thumbs.db
 Desktop.ini
-# documentos internos
-AGENTS.md
-REGISTRO_ACOES.md
-.harness/
+# Arquivos internos de trabalho (nao publicar)
+/.harness/
+/AGENTS.md
+/REGISTRO_ACOES.md
 .omc/
