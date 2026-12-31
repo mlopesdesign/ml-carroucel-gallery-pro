@@ -130,3 +130,13 @@ body.toplevel_page_ml-carousel-gallery-pro .mlcgp-admin-wrap p,body.toplevel_pag
 body.toplevel_page_ml-carousel-gallery-pro .mlcgp-admin-wrap .mlpb-muted{color:#B0B0B0}
 body.toplevel_page_ml-carousel-gallery-pro .mlpb-toast-success{background:#3A3A3A}
 body.toplevel_page_ml-carousel-gallery-pro .mlpb-toast-error,body.toplevel_page_ml-carousel-gallery-pro .mlpb-toast-warning{background:#E8711A;color:#1F1F1F}
+
+/* Toasts legiveis: sucesso verde, erro vermelho, texto sempre com contraste. */
+html body .mlpb-toast.mlpb-toast-success{background:#1E7B34!important;border-color:#1E7B34!important;color:#FFFFFF!important}
+html body .mlpb-toast.mlpb-toast-success *,html body .mlpb-toast.mlpb-toast-success::before,html body .mlpb-toast.mlpb-toast-success *::before{color:#FFFFFF!important;fill:#FFFFFF!important}
+html body .mlpb-toast.mlpb-toast-error{background:#B42318!important;border-color:#B42318!important;color:#FFFFFF!important}
+html body .mlpb-toast.mlpb-toast-error *,html body .mlpb-toast.mlpb-toast-error::before,html body .mlpb-toast.mlpb-toast-error *::before{color:#FFFFFF!important;fill:#FFFFFF!important}
+html body .mlpb-toast.mlpb-toast-warning{background:#E8711A!important;border-color:#E8711A!important;color:#1F1F1F!important}
+html body .mlpb-toast.mlpb-toast-warning *,html body .mlpb-toast.mlpb-toast-warning::before,html body .mlpb-toast.mlpb-toast-warning *::before{color:#1F1F1F!important;fill:#1F1F1F!important}
+html body .mlpb-toast.mlpb-toast-info{background:#2D2D2D!important;border-color:#2D2D2D!important;color:#FFFFFF!important}
+html body .mlpb-toast.mlpb-toast-info *,html body .mlpb-toast.mlpb-toast-info::before,html body .mlpb-toast.mlpb-toast-info *::before{color:#FFFFFF!important;fill:#FFFFFF!important}
