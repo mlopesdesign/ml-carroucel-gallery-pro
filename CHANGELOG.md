@@ -10,6 +10,10 @@ with this file.
 
 ---
 
+## 1.12.2
+
+- Contraste e legibilidade: texto de botoes, abas, listas, campos, foco e avisos sempre legivel (paleta ML).
+
 ## 1.12.1
 
 - Avisos na tela (toasts) legiveis: sucesso em verde, erro em vermelho, texto com contraste.
